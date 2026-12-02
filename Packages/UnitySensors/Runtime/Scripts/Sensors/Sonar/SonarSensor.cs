@@ -102,8 +102,7 @@ namespace UnitySensors.Sensor.Sonar
         private NativeArray<float> _sonarImage;
         /// <summary>
         /// The fully-processed, per-cycle bearing/range image (row-major: idx = range bin *
-        /// NumBeams + beam), after averaging and both noise stages. Values are not clamped
-        /// to any fixed range -- consumers quantize/clamp at serialization time. Re-read
+        /// NumBeams + beam), after averaging and both noise stages. Re-read
         /// this every cycle rather than caching the handle; it isn't reallocated across the
         /// sensor's lifetime, but reading it fresh matches the same defensive pattern used
         /// for <see cref="pointCloud"/>.
