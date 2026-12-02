@@ -45,13 +45,13 @@ namespace UnitySensors.Sensor.Sonar
             int beam = i % NumBeams;
 
             float range = (r + 0.5f) / NumRangeBins * MaxRange;
-            float azimuthDegAbs = NumBeams > 1 ? Mathf.Abs((beam / (float)(NumBeams - 1) - 0.5f) * FovDeg - FovDeg * 0.5f): 0f;
+            float azimuthDegAbs = NumBeams > 1 ? Mathf.Abs((beam / (float)(NumBeams - 1) - 0.5f) * FovDeg): 0f;
             float azimuthRadAbs = azimuthDegAbs * Mathf.Deg2Rad;
             
-            Random rng = Random.CreateFromIndex(math.hash(new uint2((uint)i, Seed)));
+            Random rdg = Random.CreateFromIndex(math.hash(new uint2((uint)i, Seed)));
 
-            float w_sa = Mathf.Pow(range / MaxRange, 2) * (float)(1 + 0.5 * Mathf.Exp(-azimuthRadAbs * azimuthRadAbs)) * SampleRayleighNoise(ref rng, RayleighSigma);
-            float w_sm = SampleGaussianNoise(ref rng, NormalMean, NormalSigma);
+            float w_sa = Mathf.Pow(range / MaxRange, 2) * (float)(1 + 0.5 * Mathf.Exp(-azimuthRadAbs * azimuthRadAbs)) * SampleRayleighNoise(ref rdg, RayleighSigma);
+            float w_sm = SampleGaussianNoise(ref rdg, NormalMean, NormalSigma);
 
             // Apply additive and multiplicative noise
             Image[i] = Image[i] * (float)(0.5 + w_sm) + w_sa;
